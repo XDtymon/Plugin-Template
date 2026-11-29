@@ -15,7 +15,15 @@ import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Locale;
 
+/**
+ * Class created to connect the plugin with a DataBase
+ * Supported DataBase types:
+ * - MySQL
+ * - SQLite
+ */
 public class DBConnection {
+
+    // ===================================================================================== FIELDS
 
     private final PluginTemplate plugin;
     private final Messages msg;
@@ -25,6 +33,7 @@ public class DBConnection {
         SQLITE
     }
 
+
     /**
      * True if, Intentional connection stop
      */
@@ -33,6 +42,8 @@ public class DBConnection {
     private Connection connection;
     private DBType type = DBType.SQLITE;
 
+    // ===================================================================================== INITIALIZATION
+
     public DBConnection(PluginTemplate plugin) {
         this.plugin = plugin;
         this.msg = plugin.messages();
@@ -40,8 +51,7 @@ public class DBConnection {
         type = parseDBType(plugin.getConfig().getString("database.type"));
     }
 
-    // ====================================
-    // ======================================= CONNECTING
+    // ===================================================================================== CONNECTION
 
     /**
      * Opens the connection using values from config.
@@ -60,6 +70,7 @@ public class DBConnection {
     }
 
     /**
+     * Tries to open connection with the <code>DataBase</code>
      * @return StackTraceElement[]
      */
     private StackTraceElement[] tryOpen(ConfigurationSection section) {
@@ -105,6 +116,10 @@ public class DBConnection {
         return DriverManager.getConnection("jdbc:sqlite:" + file.getAbsolutePath());
     }
 
+    /**
+     * Attempts to open a MySQL connection
+     * @return Connection
+     */
     private Connection openMySql(ConfigurationSection section) throws ClassNotFoundException, SQLException {
         Class.forName("com.mysql.cj.jdbc.Driver");
 
@@ -123,6 +138,11 @@ public class DBConnection {
         return DriverManager.getConnection(url, user, password);
     }
 
+    // ===================================================================================== DataBase TYPE
+
+    /**
+     * @return DataBase type
+     */
     private DBType parseDBType(String raw) {
         if (raw == null) return DBType.SQLITE;
         try {
@@ -135,7 +155,7 @@ public class DBConnection {
         }
     }
 
-    // ======================================= STATE
+    // ===================================================================================== STATE
 
     public synchronized boolean isConnected() {
         try {
@@ -158,12 +178,19 @@ public class DBConnection {
         return connection;
     }
 
+    /**
+     * @return Used DataBase type
+     */
     public DBType getDBType() {
         return type;
     }
 
-    // ======================================= CLOSING
+    // ===================================================================================== EXITING
 
+    /**
+     * Closes the DataBase with information
+     * Called on {@link PluginTemplate#onDisable()}
+     */
     public synchronized void close() {
         closedManually = true;
         if (connection != null) {
@@ -176,9 +203,7 @@ public class DBConnection {
         if (connection == null) return;
         try {
             connection.close();
-        } catch (SQLException ignored) {
-            // nothing more we can do here
-        }
+        } catch (SQLException ignored) {}
         connection = null;
     }
 

@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.pewienkot.pluginTemplate.PluginTemplate;
 import dev.pewienkot.pluginTemplate.command.CommandBase;
+import dev.pewienkot.pluginTemplate.command.pluginTemplate.branches.DatabaseCommandBranch;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 
@@ -24,7 +25,7 @@ public class PluginTemplateCommandTree extends CommandBase {
         super(plugin);
 
         this.branches = List.of(
-            // COMMAND BRANCHES
+            new DatabaseCommandBranch(plugin)
         );
     }
 

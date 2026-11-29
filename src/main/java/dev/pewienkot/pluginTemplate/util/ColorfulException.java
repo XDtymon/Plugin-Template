@@ -10,9 +10,10 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import java.util.function.Function;
 
 /**
- * TODO: comment this shi
+ * ColorfulException is used for displaying the exception in colorful {@link Component}s
+ * Used ex. in parsing of items
  */
-public abstract class ColorfulException extends RuntimeException {
+public abstract class ColorfulException extends Exception {
 
   private final transient Message message;
   private final transient TagResolver placeholders;
@@ -35,4 +36,5 @@ public abstract class ColorfulException extends RuntimeException {
   public String getMessage() {
     return LegacyComponentSerializer.legacySection().serialize(component());
   }
+
 }

@@ -6,6 +6,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.pewienkot.pluginTemplate.PluginTemplate;
 import dev.pewienkot.pluginTemplate.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
@@ -16,7 +18,6 @@ import org.bukkit.entity.Player;
 /**
  * Provides a simple base for all command Trees and Branches
  * {@link viewPermission}, is a permission to view the command
- *
  */
 public abstract class CommandBase {
 
@@ -74,4 +75,7 @@ public abstract class CommandBase {
                 .getFirst();
     }
 
+    protected com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, ?> playerArg() {
+        return Commands.argument("player", ArgumentTypes.player());
+    }
 }

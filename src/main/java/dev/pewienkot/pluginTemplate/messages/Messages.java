@@ -10,7 +10,6 @@ import org.bukkit.configuration.file.FileConfiguration;
  */
 public class Messages {
 
-
     private final FileConfiguration langFile;
     private final FileConfiguration configFile;
 
@@ -23,6 +22,18 @@ public class Messages {
     // ========================================= MAIN MESSAGES
     public final Message PLUGIN_RELOAD;
     public final Message PLUGIN_ABORT;
+
+    /**
+     * Placeholders:
+     * <p>player</p>
+     */
+    public final Message PLAYER_NEVER_ONLINE;
+
+    /**
+     * Placeholders:
+     * <p>player</p>
+     */
+    public final Message PLAYER_OFFLINE;
 
     // ========================================= DATABASE MESSAGES
 
@@ -44,7 +55,8 @@ public class Messages {
     public final Message DATABASE_TOGGLE;
     public final Message DATABASE_STILL_DISCONNECTED;
 
-    // ======================================================== REGISTRY
+    // ======================================================== INITIALIZATION
+
     public Messages(PluginTemplate plugin) {
 
         langFile = plugin.configuration().lang();
@@ -62,6 +74,16 @@ public class Messages {
         PLUGIN_ABORT = textFromLang(
                 "plugin.abort",
                 "<prefix> <red>Plugin had <dark_red><b>crashed</b>"
+        );
+
+        PLAYER_NEVER_ONLINE = textFromLang(
+                "player.never-online",
+                "<prefix> <red>Player <white><player></white> had never joined!"
+        );
+
+        PLAYER_OFFLINE = textFromLang(
+                "player.offline",
+                "<prefix> <red>Player <white><player></white> is offline!"
         );
 
         // ------------------------------------------------------------------------------------------------------------------ DATABASE MAIN

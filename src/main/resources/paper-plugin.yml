@@ -36,6 +36,16 @@ website: None
 permissions:
 
   ## ADMIN
-  generators.admin:
+  pluginTemplate.admin:
     default: op
+    children:
+      - pluginTemplate.database
+
+  # DataBase access
+  pluginTemplate.database:
+    default: false
+
+  ## ADMIN
+  pluginTemplate.player:
+    default: true
     children: []

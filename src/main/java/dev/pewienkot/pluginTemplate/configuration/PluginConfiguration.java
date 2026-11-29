@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 /**
  * Contains all Plugin's Configuration
- * TODO: MORE COMMENTING
+ * Save all data from <code>config.yml</code> here
  */
 public class PluginConfiguration {
 
@@ -63,7 +63,7 @@ public class PluginConfiguration {
         lang = loadLanguage(language);
         updateTime = readUpdateTime(config);
         debug = readDebug(config);
-        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>BoxMoneyConverter</gold>]"));
+        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>PluginTemplate</gold>]"));
 
         plugin.getLogger().info("Successfully loaded plugin's configuration!");
 

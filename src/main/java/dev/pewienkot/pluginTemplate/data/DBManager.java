@@ -4,24 +4,33 @@ import dev.pewienkot.pluginTemplate.PluginTemplate;
 import dev.pewienkot.pluginTemplate.messages.Messages;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 
+/**
+ * Manages the connected DataBase
+ */
 public class DBManager {
 
+    // ===================================================================================== FIELDS
+
+    /**
+     * DataBase states
+     */
     public enum DBState {
         CONNECTED,
         DISCONNECTED,
         DISABLED
     }
 
-    private final PluginTemplate plugin;
     private final Messages msg;
 
     private final DBConnection dbConnection;
 
     private volatile boolean locked = false;
 
+    // ===================================================================================== INITIALIZATION
+
     public DBManager(PluginTemplate plugin) {
-        this.plugin = plugin;
         this.msg = plugin.messages();
 
         this.dbConnection = new DBConnection(plugin);
@@ -29,7 +38,7 @@ public class DBManager {
         Bukkit.getScheduler().runTaskLater(plugin, dbConnection::connect, 1L);
     }
 
-    // ======================================= LIFECYCLE
+    // ===================================================================================== LIFECYCLE
 
     /**
      * Connects and prepares the tables. Call it in onEnable, AFTER the menu configuration is loaded
@@ -52,52 +61,30 @@ public class DBManager {
 
     private boolean connectAndInit() {
         if (!dbConnection.connect()) return false;
+        msg.DATABASE_CONNECTED.message().console();
         return true;
     }
 
-    // ======================================= API
+    // ===================================================================================== API
 
     /**
-     * Writes all changed player data to the database. Does nothing if there is no connection.
-     * Works also while locked, so data is never lost.
+     * Attempts to save all data,
+     * Called on {@link PluginTemplate#onDisable()}
      */
     public void saveAll() {
-        if (!dbConnection.isConnected()) {
-            return;
-        }
-
-        /*
-        int saved = armoryManager.saveAll();
-        if (saved < 0) {
-            msg.DATABASE_SAVE_ALL.message(
-                    Placeholder.unparsed("amount", "None")
-            ).console();
-            return;
-        }
-
-        msg.DATABASE_SAVE_ALL.message(
-                Placeholder.unparsed("amount", String.valueOf(saved))
-        ).console();
-         */
+        if (!dbConnection.isConnected()) return;
+        // DATA
     }
 
     /**
-     * Locks or unlocks the mechanics.
-     * <ul>
-     *   <li>unlocked -> locked: saves everything, then players cannot use the armory,</li>
-     *   <li>locked -> unlocked: makes sure the database works again (reconnects if needed)
-     *       and only then lets players back in. If the database is still down, stays locked.</li>
-     * </ul>
-     *
-     * @return the state after toggling
+     * Toggles [locks] the DataBase, ON or OFF
+     * If the database is locked, all features will not work
+     * Use this to prevent error like item loss.
      */
     public DBState toggleDB() {
         if (!locked) {
             saveAll();
             locked = true;
-            msg.DATABASE_TOGGLE.message(
-                    Placeholder.unparsed("state", String.valueOf(locked))
-            ).console();
             return getDBState();
         }
 
@@ -110,9 +97,6 @@ public class DBManager {
 
         if (ready) {
             locked = false;
-            msg.DATABASE_TOGGLE.message(
-                    Placeholder.unparsed("state", String.valueOf(locked))
-            ).console();
         } else {
             msg.DATABASE_STILL_DISCONNECTED.message().console();
         }
@@ -121,35 +105,21 @@ public class DBManager {
     }
 
     /**
-     * Saves everything, closes the database and opens it again. Also resets the SQLITE fallback,
-     * so the configured type (e.g. MY_SQL) is tried again. Call plugin.reloadConfig() before it
-     * if the config was edited.
-     * <p>
-     * Players are locked out while it runs. Data of online players is written to the (possibly new)
-     * data source after reconnecting. Offline players' data stays in the previous data source.
-     * If the database cannot be opened, mechanics stay locked (fix it, then use {@link #toggleDB()}).
-     *
-     * @return the state after reloading
+     * Saves everything, closes the database and opens it again [reload]
      */
-    public DBState reloadDB() {
+    public void reloadDB(CommandSender sender) {
         boolean wasLocked = locked;
-        locked = true; // block players while the connection is swapped
+        locked = true;
 
         saveAll();
         dbConnection.close();
 
         if (connectAndInit()) {
-            // Cache is the source of truth for online players, so write it to the new connection
-            //armoryManager.markAllDirty();
-            //armoryManager.saveAll();
-
             locked = wasLocked;
-            msg.DATABASE_RELOAD.message().console();
+            msg.DATABASE_RELOAD.message().send(sender);
         } else {
-            msg.DATABASE_RELOAD_ERROR.message().console();
+            msg.DATABASE_RELOAD_ERROR.message().send(sender);
         }
-
-        return getDBState();
     }
 
     public DBState getDBState() {
@@ -164,18 +134,9 @@ public class DBManager {
         return getDBState() == DBState.CONNECTED;
     }
 
+
     private boolean syncQuietly() {
-        /*
-        try {
-            armoryManager.syncSlots();
-            return true;
-        } catch (SQLException e) {
-            msg.DATABASE_SYNC_ERROR.message(
-                    Placeholder.unparsed("e", Arrays.toString(e.getStackTrace()))
-            ).console();
-            return false;
-        }
-         */
+
 
         return false;
     }

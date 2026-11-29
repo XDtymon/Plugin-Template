@@ -1,6 +1,9 @@
 package dev.pewienkot.pluginTemplate.handler;
 
 import dev.pewienkot.pluginTemplate.PluginTemplate;
+import dev.pewienkot.pluginTemplate.handler.listeners.BlockListener;
+import dev.pewienkot.pluginTemplate.handler.listeners.InteractionListener;
+import dev.pewienkot.pluginTemplate.handler.listeners.PlayerListener;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.PluginManager;
@@ -38,7 +41,9 @@ public class ListenerHandler {
     public void initializeListeners() {
 
         listeners = new ArrayList<>(List.of(
-
+            new BlockListener(),
+            new InteractionListener(),
+            new PlayerListener()
         ));
     }
 

@@ -10,16 +10,16 @@
 #   |__/      |__/ \______/  \____  $$|__/|__/  |__/|__/ \_______/|__/ |__/ |__/| $$____/ |__/ \_______/   \___/   \_______/
 #                             /$$  \ $$                                          | $$
 #                            |  $$$$$$/                                          | $$
-#                            \______/                                           |__/
+#                            \______/                                            |__/
 #
 # https://patorjk.com/software/taag/#p=display&f=Big+Money-ne&t=PluginTemplate&x=none&v=4&h=4&w=80&we=false
 #
-# Version: 0.1.0v
+# Version: 0.1.3v
 # Authors:
 # - PewienKot_
 
 #
-#   GENERAL
+# GENERAL
 #
 
 
@@ -43,16 +43,7 @@ database:
   # SQLITE or MY_SQL
   type: SQLITE
 
-  # If MY_SQL does not work, switch to SQLITE and inform the console.
-  # If false, a failing MY_SQL means no database at all.
-  fallback-to-sqlite: true
-
-  # true = items of slots removed from this config are deleted from the database,
-  # false = they are kept (and come back if the slot is added again)
-  purge-removed-slots: false
-
   # Database type settings
-
   sqlite:
     file: database.db
 
