@@ -18,8 +18,8 @@ import org.bukkit.plugin.java.JavaPlugin;
  * by PewienKot_ [JakisNieKot]
  * <p></p>
  * <p></p>
- * Version: 0.1.4v
- * Date: 29.11.2026
+ * Version: 0.2.0v
+ * Date: 30.11.2026
  */
 public final class PluginTemplate extends JavaPlugin {
 
