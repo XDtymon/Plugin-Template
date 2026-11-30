@@ -2,7 +2,6 @@ package dev.pewienkot.pluginTemplate.data;
 
 import dev.pewienkot.pluginTemplate.PluginTemplate;
 import dev.pewienkot.pluginTemplate.messages.Messages;
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 
@@ -13,18 +12,10 @@ public class DBManager {
 
     // ===================================================================================== FIELDS
 
-    /**
-     * DataBase states
-     */
-    public enum DBState {
-        CONNECTED,
-        DISCONNECTED,
-        DISABLED
-    }
-
     private final Messages msg;
 
     private final DBConnection dbConnection;
+    private final DBDialect dbDialect;
 
     private volatile boolean locked = false;
 
@@ -34,6 +25,7 @@ public class DBManager {
         this.msg = plugin.messages();
 
         this.dbConnection = new DBConnection(plugin);
+        this.dbDialect = new DBDialect(dbConnection.getDataBaseType());
 
         Bukkit.getScheduler().runTaskLater(plugin, dbConnection::connect, 1L);
     }
@@ -41,8 +33,7 @@ public class DBManager {
     // ===================================================================================== LIFECYCLE
 
     /**
-     * Connects and prepares the tables. Call it in onEnable, AFTER the menu configuration is loaded
-     * (ArmoryManager reads the slots from it).
+     * Attempts to connect to a database
      *
      * @return false if no database could be opened (the plugin can disable itself then)
      */
@@ -54,6 +45,10 @@ public class DBManager {
         return false;
     }
 
+    /**
+     * Disables and exterminates the DataBase connection
+     * Should be called on {@link PluginTemplate#onDisable()}
+     */
     public void shutdown() {
         saveAll();
         dbConnection.close();
@@ -81,7 +76,7 @@ public class DBManager {
      * If the database is locked, all features will not work
      * Use this to prevent error like item loss.
      */
-    public DBState toggleDB() {
+    public DataBaseState toggleDB() {
         if (!locked) {
             saveAll();
             locked = true;
@@ -122,19 +117,21 @@ public class DBManager {
         }
     }
 
-    public DBState getDBState() {
-        if (locked) return DBState.DISABLED;
-        return dbConnection.isConnected() ? DBState.CONNECTED : DBState.DISCONNECTED;
+    public DataBaseState getDBState() {
+        if (locked) return DataBaseState.DISABLED;
+        return dbConnection.isConnected() ? DataBaseState.CONNECTED : DataBaseState.DISCONNECTED;
     }
 
     /**
      * True when players may use the mechanics (connected and not locked).
      */
     public boolean isUsable() {
-        return getDBState() == DBState.CONNECTED;
+        return getDBState() == DataBaseState.CONNECTED;
     }
 
-
+    /**
+     * Used to synchronize with data after the DataBase reload
+     */
     private boolean syncQuietly() {
 
 
@@ -146,4 +143,13 @@ public class DBManager {
     public DBConnection dbConnection() {
         return dbConnection;
     }
+
+    public DBDialect dbDialect() {
+        return dbDialect;
+    }
+
+    public boolean isLocked() {
+        return locked;
+    }
+
 }

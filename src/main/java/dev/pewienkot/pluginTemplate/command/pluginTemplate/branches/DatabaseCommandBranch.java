@@ -62,23 +62,19 @@ public class DatabaseCommandBranch extends CommandBase {
         CommandSender commandSender = source.getSender();
         switch (plugin.dbManager().toggleDB()) {
 
-            case CONNECTED -> {
-                plugin.messages().DATABASE_TOGGLE.message(
-                        Placeholder.component("state", Component.text("CONNECTED", NamedTextColor.GREEN))
-                ).send(commandSender);
-            }
+            case CONNECTED -> plugin.messages().DATABASE_TOGGLE.message(
+                                  Placeholder.component("state", Component.text("CONNECTED", NamedTextColor.GREEN))
+                             ).send(commandSender);
 
-            case DISCONNECTED -> {
-                plugin.messages().DATABASE_TOGGLE.message(
-                        Placeholder.component("state", Component.text("DISCONNECTED", NamedTextColor.DARK_RED))
-                ).send(commandSender);
-            }
 
-            case DISABLED -> {
-                plugin.messages().DATABASE_TOGGLE.message(
-                        Placeholder.component("state", Component.text("DISABLED", NamedTextColor.RED))
-                ).send(commandSender);
-            }
+            case DISCONNECTED -> plugin.messages().DATABASE_TOGGLE.message(
+                                    Placeholder.component("state", Component.text("DISCONNECTED", NamedTextColor.DARK_RED))
+                                ).send(commandSender);
+
+
+            case DISABLED -> plugin.messages().DATABASE_TOGGLE.message(
+                                 Placeholder.component("state", Component.text("DISABLED", NamedTextColor.RED))
+                             ).send(commandSender);
 
         }
 

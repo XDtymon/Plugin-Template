@@ -28,19 +28,11 @@ public class DBConnection {
     private final PluginTemplate plugin;
     private final Messages msg;
 
-    public enum DBType {
-        MY_SQL,
-        SQLITE
-    }
-
-
-    /**
-     * True if, Intentional connection stop
-     */
+    /** True if, Intentional connection stop */
     private boolean closedManually = false;
 
     private Connection connection;
-    private DBType type = DBType.SQLITE;
+    private DataBaseType type = DataBaseType.MY_SQL;
 
     // ===================================================================================== INITIALIZATION
 
@@ -54,9 +46,7 @@ public class DBConnection {
     // ===================================================================================== CONNECTION
 
     /**
-     * Opens the connection using values from config.
-     * MY_SQL failure switches to SQLITE and informs the console.
-     *
+     * Opens the connection with values defined in config
      * @return true if any connection was established
      */
     public synchronized boolean connect() {
@@ -102,6 +92,10 @@ public class DBConnection {
         return exception.getStackTrace();
     }
 
+    /**
+     * Attempts to open a SQLite connection
+     * @return Connection
+     */
     private Connection openSQLite(ConfigurationSection section) throws ClassNotFoundException, SQLException {
         Class.forName("org.sqlite.JDBC");
 
@@ -140,18 +134,16 @@ public class DBConnection {
 
     // ===================================================================================== DataBase TYPE
 
-    /**
-     * @return DataBase type
-     */
-    private DBType parseDBType(String raw) {
-        if (raw == null) return DBType.SQLITE;
+    /** @return Parsed DataBase type */
+    private DataBaseType parseDBType(String raw) {
+        if (raw == null) return DataBaseType.SQLITE;
         try {
-            return DBType.valueOf(raw.trim().toUpperCase(Locale.ROOT));
+            return DataBaseType.valueOf(raw.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             msg.DATABASE_ERROR_TYPE.message(
                     Placeholder.unparsed("type", raw)
             ).console();
-            return DBType.SQLITE;
+            return DataBaseType.SQLITE;
         }
     }
 
@@ -166,22 +158,19 @@ public class DBConnection {
     }
 
     /**
-     * Returns the live connection. Tries to reconnect if the link was lost,
+     * Returns the live connection.
+     * Tries to reconnect if the link was lost,
      */
     public synchronized Connection getConnection() {
         if (!isConnected()) {
-            if (closedManually || !connect()) {
-                plugin.fatalErrorStop(Component.text("Database isn't connected", NamedTextColor.RED));
-                return null;
-            }
+            if (closedManually || !connect()) return null;
         }
+
         return connection;
     }
 
-    /**
-     * @return Used DataBase type
-     */
-    public DBType getDBType() {
+    /** @return Used DataBase type */
+    public DataBaseType getDataBaseType() {
         return type;
     }
 
@@ -199,6 +188,9 @@ public class DBConnection {
         }
     }
 
+    /**
+     * Closes the DataBase <b>without</b> any information
+     */
     private void closeQuietly() {
         if (connection == null) return;
         try {

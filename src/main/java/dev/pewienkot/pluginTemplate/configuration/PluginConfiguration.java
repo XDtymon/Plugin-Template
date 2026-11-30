@@ -107,25 +107,36 @@ public class PluginConfiguration {
 
     // ======================================================== LANGUAGE
 
+    /** @return The language folder **/
     private File languageFolder() {
         return new File(plugin.getDataFolder(), "language");
     }
 
+    /**
+     * @param code Code of the file
+     * @return The language file
+     **/
     private File languageFile(String code) {
         return new File(languageFolder(), code + ".yml");
     }
 
+    /**
+     * Saves all available languages on server
+     **/
     private void saveBundledLanguages() {
         for (String code : BUNDLED_LANGUAGES) {
             String path = "language/" + code + ".yml";
 
-            if (plugin.getResource(path) == null) continue; // nie ma go w jarze
+            if (plugin.getResource(path) == null) continue;
             if (languageFile(code).exists()) continue;
 
             plugin.saveResource(path, false);
         }
     }
 
+    /**
+     * @return Code of the chosen language
+     **/
     private String readLanguage(FileConfiguration config) {
         String code = config.getString("language", DEFAULT_LANGUAGE).trim().toLowerCase(Locale.ROOT);
 
@@ -143,6 +154,11 @@ public class PluginConfiguration {
         return code;
     }
 
+    /**
+     * Loads the language file, with
+     * @param code a language code
+     * @return Loaded language file
+     **/
     private FileConfiguration loadLanguage(String code) {
         File file = languageFile(code);
 
@@ -154,6 +170,9 @@ public class PluginConfiguration {
         return YamlConfiguration.loadConfiguration(file);
     }
 
+    /**
+     * A {@link List<String>} of available languages
+     */
     public List<String> availableLanguages() {
         List<String> result = new ArrayList<>();
 
