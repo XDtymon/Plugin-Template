@@ -5,6 +5,7 @@ import dev.pewienkot.pluginTemplate.configuration.PluginConfiguration;
 import dev.pewienkot.pluginTemplate.data.DBManager;
 import dev.pewienkot.pluginTemplate.handler.ListenerHandler;
 import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.pluginTemplate.task.TaskManager;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -18,7 +19,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  * by PewienKot_ [JakisNieKot]
  * <p></p>
  * <p></p>
- * Version: 0.2.0v
+ * Version: 0.2.1v
  * Date: 30.11.2026
  */
 public final class PluginTemplate extends JavaPlugin {
@@ -33,6 +34,9 @@ public final class PluginTemplate extends JavaPlugin {
 
     /** Plugin's DataBase access **/
     private DBManager dbManager;
+
+    /** Plugin's TaskManger **/
+    private TaskManager taskManager;
 
     /** Plugin's listenerHandler **/
     private ListenerHandler listenerHandler;
@@ -68,6 +72,9 @@ public final class PluginTemplate extends JavaPlugin {
         // --------- DATABASE
         dbManager = new DBManager(this);
 
+        // --------- TASK MANAGER
+        taskManager = new TaskManager(this);
+
         // --------- LISTENERS
         listenerHandler = new ListenerHandler(this);
 
@@ -87,6 +94,7 @@ public final class PluginTemplate extends JavaPlugin {
 
         dbManager.reloadDB(Bukkit.getConsoleSender());
         listenerHandler.reload();
+        taskManager.reload();
     }
 
     // ================================================= UTILITY
@@ -112,5 +120,9 @@ public final class PluginTemplate extends JavaPlugin {
 
     public ListenerHandler listenerHandler() {
         return listenerHandler;
+    }
+
+    public TaskManager taskManager() {
+        return taskManager;
     }
 }

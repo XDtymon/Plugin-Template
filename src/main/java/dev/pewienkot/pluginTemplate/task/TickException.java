@@ -6,11 +6,6 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
 /**
  * {@link TickException} is called, when task failed to tick
+ * for various reasons
  */
-public class TickException extends ColorfulException {
-
-    public TickException(Message message, TagResolver... placeholders) {
-        super(message, placeholders);
-    }
-
-}
+public class TickException extends ColorfulException { public TickException(Message message, TagResolver... placeholders) { super(message, placeholders); } }

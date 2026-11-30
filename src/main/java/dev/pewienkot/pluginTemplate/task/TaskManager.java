@@ -1,63 +1,84 @@
 package dev.pewienkot.pluginTemplate.task;
 
 import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Message;
-import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.pluginTemplate.task.tasks.TickTask;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
+/**
+ * Manages Plugin's tasks,
+ * Capable of:
+ * - Disabling certain tasks
+ * -
+ */
 public class TaskManager {
 
+    // --------------------------------------------------------------------------- FIELDS
+
     /**
-     *
+     * {@link Set} of {@link Task}s,
+     * contains all Plugin's Tasks
      */
-    private Map<String, Task> tasks;
+    private Set<Task> tasks;
+    private final Set<String> taskList;
 
     private BukkitRunnable mainTask;
 
     private final PluginTemplate plugin;
 
+    // --------------------------------------------------------------------------- INITIALIZATION
+
+    // ===================================== CONSTRUCTOR
+
     public TaskManager(PluginTemplate plugin) {
         this.plugin = plugin;
+        this.taskList = new HashSet<>();
 
-        initializeTaskMap();
+        initializeTaskSet();
         initializeMainTask();
         startMainTask();
     }
 
-    public void reload() {
-        stopMainTask();
+    // ===================================== TASK SET
 
-        initializeTaskMap();
-        initializeMainTask();
-        startMainTask();
-    }
-
-    public void initializeTaskMap() {
+    /**
+     * Loads all pre-defined tasks
+     */
+    public void initializeTaskSet() {
         TickTask tickTask = new TickTask(plugin.configuration().updateTime());
 
-        tasks = new HashMap<>(Map.of(
-                "tick_task", tickTask
+        tasks = new HashSet<>(Set.of(
+                tickTask
         ));
 
+        for (Task task : tasks) {
+            String taskID = task.ID;
+            if (!taskList.contains(taskID)) {
+                taskList.add(taskID);
+            } else {
+                task.taskState = TaskState.DISABLED;
+            }
+        }
     }
+
+    // ===================================== MAIN TASK
 
     public void initializeMainTask() {
         mainTask = new BukkitRunnable() {
             @Override
             public void run() {
-                for (Map.Entry<String, Task> entry : tasks.entrySet()) {
+                for (Task task : tasks) {
+                    if (!task.canTick()) return;
                     try {
-                        entry.getValue().tick();
+                        task.tick();
                     } catch (TickException e) {
                         plugin.messages().valueOf(e.getMessage()).message(
-                                Placeholder.unparsed("task", entry.getKey())
+                                Placeholder.unparsed("task", task.getID())
                         ).console();
                     }
                 }
@@ -65,10 +86,30 @@ public class TaskManager {
         };
     }
 
+    // --------------------------------------------------------------------------- RELOAD
+
+    /**
+     * Reloads all tasks,
+     * 1st: stops
+     * 2nd: initializes TaskSet & MainTask again
+     * 3rd: reboots tasks
+     */
+    public void reload() {
+        stopMainTask();
+
+        initializeTaskSet();
+        initializeMainTask();
+        startMainTask();
+    }
+
+    // --------------------------------------------------------------------------- LIFECYCLE
+
+    /** Starts the MainTask, which controls all other tasks */
     public void startMainTask() {
         mainTask.runTaskTimer(plugin, 1L, 1L);
     }
 
+    /** Stop the MainTask, which stops all other tasks */
     public void stopMainTask() {
         if (mainTask != null) {
             try {
@@ -76,5 +117,18 @@ public class TaskManager {
             } catch (IllegalStateException ignored) {}
         }
     }
+
+    // --------------------------------------------------------------------------- ACCESS
+
+    public Set<String> getTaskIDs() {
+        return taskList;
+    }
+
+    public Optional<Task> getTask(String taskID) {
+        return tasks.stream()
+                .filter(task -> task.getID().equals(taskID))
+                .findFirst();
+    }
+
 
 }

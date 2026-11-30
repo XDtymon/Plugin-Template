@@ -22,6 +22,7 @@ public class DBManager {
     // ===================================================================================== INITIALIZATION
 
     public DBManager(PluginTemplate plugin) {
+
         this.msg = plugin.messages();
 
         this.dbConnection = new DBConnection(plugin);

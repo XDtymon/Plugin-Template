@@ -40,12 +40,17 @@ permissions:
     default: op
     children:
       - pluginTemplate.database
+      - pluginTemplate.task-management
 
   # DataBase access
   pluginTemplate.database:
     default: false
 
-  ## ADMIN
+  # Task access
+  pluginTemplate.task-management:
+    default: false
+
+  ## PLAYER
   pluginTemplate.player:
     default: true
     children: []

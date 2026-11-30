@@ -55,6 +55,13 @@ public class Messages {
     public final Message DATABASE_TOGGLE;
     public final Message DATABASE_STILL_DISCONNECTED;
 
+    // ========================================= TASK
+    /**
+     * Placeholders:
+     * <p>task_state</p>
+     */
+    public final Message TASK_TOGGLE;
+
     // ======================================================== INITIALIZATION
 
     public Messages(PluginTemplate plugin) {
@@ -149,6 +156,14 @@ public class Messages {
                 "database.still-disconnected",
                 "<prefix> <red>Failed to toggle the <gold>DB<red>. It's still disconnected!"
         );
+
+        // ------------------------------------------------------------------------------------------------------------------ TASK
+
+        TASK_TOGGLE = textFromLang(
+                "task.toggle",
+                "<prefix> <gray>TaskState set to <reset><task_state>"
+        );
+
     }
 
     // ================================================ UTILITY
