@@ -35,6 +35,21 @@ public class Messages {
      */
     public final Message PLAYER_OFFLINE;
 
+    // ========================================= PLUGIN CONFIGURATION
+    /**
+     * Placeholders:
+     * <p>value</p>
+     */
+    public final Message CONFIGURATION_NULL_WARNING;
+
+    /**
+     * Placeholders:
+     * <p>value</p>
+     * <p>list</p>
+     * <p>default</p>
+     */
+    public final Message CONFIGURATION_INVALID_UPDATE_TIME;
+
     // ========================================= DATABASE MESSAGES
 
     // ---------- DATABASE ERRORS
@@ -61,6 +76,54 @@ public class Messages {
      * <p>task_state</p>
      */
     public final Message TASK_TOGGLE;
+
+    // ========================================= PARSING
+    // ---------- ITEM
+    /**
+     * Placeholders:
+     * <p>material</p>
+     * <p>id</p>
+     */
+    public final Message PARSING_ITEM_INVALID_MATERIAL;
+
+    /**
+     * Placeholders:
+     * <p>type</p>
+     * <p>id</p>
+     * <p>types</p>
+     */
+    public final Message PARSING_ITEM_INVALID_TYPE;
+
+
+    /**
+     * Placeholders:
+     * <p>model</p>
+     * <p>id</p>
+     */
+    public final Message PARSING_ITEM_INVALID_MODEL;
+
+
+    /**
+     * Placeholders:
+     * <p>size</p>
+     * <p>id</p>
+     */
+    public final Message PARSING_ITEM_INVALID_STACK_SIZE;
+
+    /**
+     * Placeholders:
+     * <p>enchantment</p>
+     * <p>id</p>
+     */
+    public final Message PARSING_ITEM_WARNING_INVALID_ENCHANTMENT;
+
+    /**
+     * Placeholders:
+     * <p>color</p>
+     * <p>id</p>
+     */
+    public final Message PARSING_ITEM_WARNING_INVALID_COLOR;
+
 
     // ======================================================== INITIALIZATION
 
@@ -91,6 +154,17 @@ public class Messages {
         PLAYER_OFFLINE = textFromLang(
                 "player.offline",
                 "<prefix> <red>Player <white><player></white> is offline!"
+        );
+
+        CONFIGURATION_NULL_WARNING = textFromLang(
+                "configuration.null-warning",
+                "<prefix> <red>Value <white><value></white> is null! Returning to default..."
+        );
+
+        // ------------------------------------------------------------------------------------------------------------------ CONFIGURATION
+        CONFIGURATION_INVALID_UPDATE_TIME = textFromLang(
+                "configuration.invalid-update-time",
+                "<prefix> <red>Configurated UpdateTime <white><value></white> is not on the available update time list <dark_gray>[<white><list></white>]</dark_gray> Falling back to default <dark_gray>[<white><default></white>]</dark_gray>..."
         );
 
         // ------------------------------------------------------------------------------------------------------------------ DATABASE MAIN
@@ -162,6 +236,39 @@ public class Messages {
         TASK_TOGGLE = textFromLang(
                 "task.toggle",
                 "<prefix> <gray>TaskState set to <reset><task_state>"
+        );
+
+        // ------------------------------------------------------------------------------------------------------------------ PARSING
+        // -------------------------------------------- ITEM
+
+        PARSING_ITEM_INVALID_MATERIAL = textFromLang(
+                "parsing.item.invalid-material",
+                "<prefix> <red>Material <white>'<material>' </white>in item <white><id></white> is not a valid material"
+        );
+
+        PARSING_ITEM_INVALID_TYPE = textFromLang(
+                "parsing.item.invalid-type",
+                "<prefix> <red>ItemType <white>'<type>' </white>in item <white><id></white> is not a valid ItemType; <gray>Available ItemTypes: <types>"
+        );
+
+        PARSING_ITEM_INVALID_MODEL = textFromLang(
+                "parsing.item.invalid-model",
+                "<prefix> <red>Model <white>'<model>' </white>in item <white><id> </white>is not a valid Model!"
+        );
+
+        PARSING_ITEM_INVALID_STACK_SIZE = textFromLang(
+                "parsing.item.invalid-stack-size",
+                "<prefix> <red>Item StackSize <white>'<size>' </white>in item <white><id> </white>is invalid! <dark_gray>[1-99]"
+        );
+
+        PARSING_ITEM_WARNING_INVALID_ENCHANTMENT = textFromLang(
+                "parsing.item.warning.invalid-enchantment",
+                "<prefix> <yellow>Item Enchantment <white>'<enchantment>' </white>in item <white><id></white> is invalid!"
+        );
+
+        PARSING_ITEM_WARNING_INVALID_COLOR = textFromLang(
+                "parsing.item.warning.invalid-color",
+                "<prefix> <yellow>Item Color <white>'<color>' </white>in item <white><id></white> is invalid!"
         );
 
     }

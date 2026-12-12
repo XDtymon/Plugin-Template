@@ -1,5 +1,6 @@
 package dev.pewienkot.pluginTemplate.handler.listeners;
 
+import dev.pewienkot.pluginTemplate.PluginTemplate;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
@@ -11,6 +12,18 @@ import org.checkerframework.common.value.qual.EnumVal;
  * Simple PlayerListener
  */
 public class PlayerListener implements Listener {
+
+    // ============== FIELDS
+
+    private final PluginTemplate plugin;
+
+    // ============== INITIALIZATION
+
+    public PlayerListener(PluginTemplate plugin) {
+        this.plugin = plugin;
+    }
+
+    // ============== LISTENERS
 
     /**
      * ASYNCHRONOUS
@@ -27,6 +40,8 @@ public class PlayerListener implements Listener {
      */
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
+        // Item refresh...
+        plugin.registriesHandler().refreshHandler().itemRefresh(event.getPlayer());
 
     }
 

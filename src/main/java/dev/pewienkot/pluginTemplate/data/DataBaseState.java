@@ -5,6 +5,8 @@ package dev.pewienkot.pluginTemplate.data;
  */
 public enum DataBaseState {
 
+    // ======================= ENUMS
+
     /** DataBase is connected successfully **/
     CONNECTED,
     /** DataBase is disconnected **/

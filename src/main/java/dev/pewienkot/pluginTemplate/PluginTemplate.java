@@ -5,6 +5,8 @@ import dev.pewienkot.pluginTemplate.configuration.PluginConfiguration;
 import dev.pewienkot.pluginTemplate.data.DBManager;
 import dev.pewienkot.pluginTemplate.handler.ListenerHandler;
 import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.pluginTemplate.registry.KeyManager;
+import dev.pewienkot.pluginTemplate.registry.RegistriesHandler;
 import dev.pewienkot.pluginTemplate.task.TaskManager;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
@@ -32,8 +34,14 @@ public final class PluginTemplate extends JavaPlugin {
     /** Plugin's messages **/
     private Messages messages;
 
+    /** Plugin's {@link org.bukkit.NamespacedKey}s **/
+    private KeyManager keyManager;
+
     /** Plugin's DataBase access **/
     private DBManager dbManager;
+
+    /** Plugin's registry **/
+    private RegistriesHandler registriesHandler;
 
     /** Plugin's TaskManger **/
     private TaskManager taskManager;
@@ -60,9 +68,12 @@ public final class PluginTemplate extends JavaPlugin {
 
     public void initialize() {
 
-        // --------_ CONFIG & MESSAGES
+        // --------- CONFIG & MESSAGES
         configuration = new PluginConfiguration(this);
         messages = new Messages(this);
+
+        // --------- NAMESPACED KEYS
+        keyManager = new KeyManager(this);
 
         // --------- COMMANDS
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
@@ -71,6 +82,10 @@ public final class PluginTemplate extends JavaPlugin {
 
         // --------- DATABASE
         dbManager = new DBManager(this);
+
+        // --------- REGISTRY
+        registriesHandler = new RegistriesHandler(this);
+
 
         // --------- TASK MANAGER
         taskManager = new TaskManager(this);
@@ -110,12 +125,20 @@ public final class PluginTemplate extends JavaPlugin {
         return configuration;
     }
 
+    public KeyManager keyManager() {
+        return keyManager;
+    }
+
     public Messages messages() {
         return messages;
     }
 
     public DBManager dbManager() {
         return dbManager;
+    }
+
+    public RegistriesHandler registriesHandler() {
+        return registriesHandler;
     }
 
     public ListenerHandler listenerHandler() {

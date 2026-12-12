@@ -1,5 +1,6 @@
 // =================================================================== IMPORTS
 import java.util.Properties
+import java.lang.classfile.Attributes.module
 
 // =================================================================== PLUGINS
 plugins {
@@ -7,8 +8,13 @@ plugins {
     id("java-library")
     // -- SHADOW <FORCE>
     id("com.gradleup.shadow") version "9.6.1"
-    // -- LUCKPERMS <ADD-ON>
+    // -- PAPER <FORCE>
     id("xyz.jpenilla.run-paper") version "3.1.0"
+
+    // -- IntelliJIDEA <RECOMMENDED>
+    id("idea")
+
+
 }
 
 repositories {
@@ -26,6 +32,8 @@ repositories {
     // -- WORLDGUARD <ADD-ON>
     //maven("https://maven.enginehub.org/repo/")
 
+    // -- InvUI <API>
+    //maven("https://repo.xenondevs.xyz/releases")
 }
 
 dependencies {
@@ -38,18 +46,40 @@ dependencies {
     //compileOnly("net.luckperms:api:5.5")
 
     // -- VAULT <ADD-ON>
-    //compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") // Removes Clashing problems { isTransitive = false; }
+    //compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false; }
 
     // -- PLACEHOLDERAPI <ADD-ON>
     //compileOnly("me.clip:placeholderapi:2.11.6")
 
     // -- WORLDGUARD <ADD-ON>
-    //compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.12")
+    //compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.12") { isTransitive = false; }
+
+
+    // -- InvUI <API>
+    //implementation("xyz.xenondevs.invui:invui:2.5.2")
 }
 
 // =================================================================== JAVA VERSION
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// =================================================================== EXCLUDER
+val excluded = listOf(
+    "notes",
+    "not_working/stuff",
+
+    "src/main/java/dev/pewienkot/pluginTemplate/registry/types/ItemDataExtension"
+)
+
+idea {
+    module {
+        excludeDirs.addAll(excluded.map { file(it) })
+    }
+}
+
+tasks.processResources {
+    excluded.forEach { exclude("$it/**") }
 }
 
 // =================================================================== BUILD OPTIONS (gradle.properties)

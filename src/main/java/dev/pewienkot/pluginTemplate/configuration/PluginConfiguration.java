@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * Contains all Plugin's Configuration
  * Save all data from <code>config.yml</code> here
  */
-public class PluginConfiguration {
+public class PluginConfiguration extends Configuration {
 
     // ======================================================== CONSTANTS
 
@@ -33,6 +33,7 @@ public class PluginConfiguration {
 
     // ======================================================== FIELDS
 
+    // --- DEFAULTS
     private final PluginTemplate plugin;
 
     private TagResolver prefix;
@@ -42,9 +43,13 @@ public class PluginConfiguration {
 
     private FileConfiguration lang;
 
+    // --- OTHER
+
+
     // ======================================================== REGISTRY
 
     public PluginConfiguration(PluginTemplate plugin) {
+        super(plugin.getConfig(), plugin.messages());
         this.plugin = plugin;
         load();
     }
@@ -62,8 +67,9 @@ public class PluginConfiguration {
         language = readLanguage(config);
         lang = loadLanguage(language);
         updateTime = readUpdateTime(config);
-        debug = readDebug(config);
-        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>PluginTemplate</gold>]"));
+
+        debug = readBoolean("debug", false);
+        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gold>PluginTemplate <yellow>»"));
 
         plugin.getLogger().info("Successfully loaded plugin's configuration!");
 
@@ -91,18 +97,6 @@ public class PluginConfiguration {
         }
 
         return value;
-    }
-
-    private int readInt(FileConfiguration config, String path, int defaultValue) {
-        return config.getInt(path, defaultValue);
-    }
-
-    private Message readMessage(FileConfiguration config, String path, String defaultValue) {
-        return new Message(config.getString(path, defaultValue), prefix);
-    }
-
-    private boolean readDebug(FileConfiguration config) {
-        return config.getBoolean("debug", false);
     }
 
     // ======================================================== LANGUAGE

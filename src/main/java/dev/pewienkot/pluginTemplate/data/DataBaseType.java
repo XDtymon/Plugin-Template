@@ -1,11 +1,31 @@
 package dev.pewienkot.pluginTemplate.data;
 
 /**
- * Possible DataBase Types
+ * All Possible DataBase Types
  */
 public enum DataBaseType {
+
+    // ======================= ENUMS
+
     /** MySql DataBase **/
-    MY_SQL,
+    MY_SQL(0),
     /** SQLite DataBase **/
-    SQLITE
+    SQLITE(1);
+
+    // ======================= FIELDS
+
+    private final int id;
+
+    // ======================= INITIALIZATION
+
+    DataBaseType(int dbTypeID) {
+        this.id = dbTypeID;
+    }
+
+    // ======================= ACCESS
+
+    public int id() {
+        return id;
+    }
+
 }

@@ -7,16 +7,22 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Returns SQL fragments/queries in the syntax of the selected database type.
- * Supported: MySQL, SQLite
+ * Returns the statement syntax for different {@link DataBaseType}s
+ * All available databaseTypes need to be defined as enum in {@link DataBaseType} class
  */
 public final class DBDialect {
 
+    // ======= FIELDS
+
     private final DataBaseType type;
+
+    // ======= INITIALIZATION
 
     public DBDialect(DataBaseType type) {
         this.type = type;
     }
+
+    // ======= ACCESS
 
     public DataBaseType getType() {
         return type;
