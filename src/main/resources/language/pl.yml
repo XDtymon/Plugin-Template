@@ -1,0 +1,62 @@
+# =====================================================================
+# Polski plik języku
+# Wszystkie wiadomości obsługują tagi MiniMessage i placeholder <prefix>.
+# =====================================================================
+
+plugin:
+  reload: "<prefix> <gold>Plugin <green>został pomyślnie przeładowany!"
+  abort: "<prefix> <red>Plugin <dark_red><b>uległ awarii</b>"
+
+player:
+  # Placeholdery: <player>
+  never-online: "<prefix> <red>Gracz <white><player></white> nigdy nie dołączył do serwera!"
+  # Placeholdery: <player>
+  offline: "<prefix> <red>Gracz <white><player></white> jest offline!"
+
+configuration:
+  # Placeholdery: <value>
+  null-warning: "<prefix> <red>Wartość <white><value></white> jest pusta (null)! Przywracanie wartości domyślnej..."
+  # Placeholdery: <value>, <list>, <default>
+  invalid-update-time: "<prefix> <red>Skonfigurowany czas aktualizacji <white><value></white> nie znajduje się na liście dostępnych <dark_gray>[<white><list></white>]</dark_gray> Przywracanie wartości domyślnej <dark_gray>[<white><default></white>]</dark_gray>..."
+
+database:
+  # ---------- błędy
+  error-config: "<prefix> <red>Brakuje konfiguracji <gold>bazy danych <dark_gray>[sekcja database w config.yml]<red>!"
+  # Placeholdery: <type>
+  error-jdbc: "<prefix> <red>Nie znaleziono sterownika <gold>JDBC <red>dla <white><type>"
+  # Placeholdery: <type>
+  error-type: "<prefix> <red>Nieznany typ <gold>bazy danych <white><type><gray>. <red>Użyj <gold>MY_SQL <red>lub <gold>SQLITE! <dark_red>Przywracanie SQLITE...."
+  # Placeholdery: <e>
+  error-tables: "<prefix> <red>Nie udało się utworzyć tabel <gold>bazy danych<red>! <dark_red>StackTrace:<reset> <e>"
+  # Placeholdery: <e>
+  error-connect: "<prefix> <red>Nie udało się połączyć z <gold>bazą danych<red>! <dark_red>StackTrace:<reset> <e>"
+  # ---------- połączenie
+  connected: "<prefix> <gold>Baza danych <green>została pomyślnie połączona!"
+  disconnected: "<prefix> <gold>Baza danych <green>została pomyślnie rozłączona!"
+  reload: "<prefix> <gold>Baza danych <green>została przeładowana!"
+  reload-error: "<prefix> <red>Przeładowanie <gold>bazy danych <red>nie powiodło się! Funkcje pozostają zablokowane."
+  # ---------- blokowanie
+  locked: "<prefix> <red>Wszystkie funkcje korzystające z <gold>bazy danych <red>zostały zablokowane!"
+  # Placeholdery: <state>
+  toggle: "<prefix> <gray>Przełączono <gold>bazę danych<gray>. <red>Zablokowana: <white><state></white>"
+  still-disconnected: "<prefix> <red>Nie udało się przełączyć <gold>bazy danych<red>. Nadal jest rozłączona!"
+
+task:
+  # Placeholdery: <task_state>
+  toggle: "<prefix> <gray>Stan zadania ustawiono na <reset><task_state>"
+
+parsing:
+  item:
+    # Placeholdery: <material>, <id>
+    invalid-material: "<prefix> <red>Materiał <white>'<material>'</white> w itemie <white><id></white> nie jest poprawnym materiałem"
+    # Placeholdery: <type>, <id>, <types>
+    invalid-type: "<prefix> <red>Typ itemu <white>'<type>'</white> w itemie <white><id></white> jest niepoprawny; <gray>Dostępne typy: <types>"
+    # Placeholdery: <model>, <id>
+    invalid-model: "<prefix> <red>Model <white>'<model>'</white> w itemie <white><id></white> jest niepoprawny!"
+    # Placeholdery: <size>, <id>
+    invalid-stack-size: "<prefix> <red>Rozmiar stacka <white>'<size>'</white> w itemie <white><id></white> jest niepoprawny! <dark_gray>[1-99]"
+    warning:
+      # Placeholdery: <enchantment>, <id>
+      invalid-enchantment: "<prefix> <yellow>Zaklęcie <white>'<enchantment>'</white> w itemie <white><id></white> jest niepoprawne!"
+      # Placeholdery: <color>, <id>
+      invalid-color: "<prefix> <yellow>Kolor <white>'<color>'</white> w itemie <white><id></white> jest niepoprawny!"
